@@ -1,0 +1,30 @@
+# 高优先级直连规则（在 proxy_override 之前匹配）
+# 适用场景：需要强制直连的个人自定义域名、网易邮箱、WebRTC STUN/TURN、以及优先于 bing.com 代理的 cn.bing.com。
+# 格式：Mihomo classical 规则集（不要在末尾写 ,DIRECT）。
+payload:
+  # ==================== Personal Custom Direct Rules ====================
+  # 在这里添加需要最高优先级直连的规则，例如：
+  # - DOMAIN-SUFFIX,example.com
+  # ==================== Custom Rules ====================
+  - DOMAIN-SUFFIX,126.com
+  - DOMAIN-SUFFIX,126.net
+  - DOMAIN-SUFFIX,127.net
+  - DOMAIN-SUFFIX,127.net.cn
+  - DOMAIN-SUFFIX,163.com
+  - DOMAIN-SUFFIX,163yun.com
+  - DOMAIN-SUFFIX,netease.com
+  - DOMAIN-SUFFIX,yeah.net
+  - DOMAIN-SUFFIX,nease.net
+  - DOMAIN-SUFFIX,icoremail.net
+  - DOMAIN-SUFFIX,ntes.com
+  # ==================== WebRTC STUN / TURN (Direct P2P & Antigravity Remote) ====================
+  - DOMAIN-SUFFIX,stun.l.google.com
+  - DOMAIN-SUFFIX,stun1.l.google.com
+  - DOMAIN-SUFFIX,stun2.l.google.com
+  - DOMAIN-SUFFIX,stun3.l.google.com
+  - DOMAIN-SUFFIX,stun4.l.google.com
+  - DST-PORT,3478
+  - DST-PORT,5349
+  - DST-PORT,19302
+  # ==================== High-Priority Direct Override ====================
+  - DOMAIN,cn.bing.com
